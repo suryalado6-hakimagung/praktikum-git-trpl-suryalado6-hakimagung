@@ -108,3 +108,48 @@ function prosesTransaksi(trx: Transaksi): void {
 
     console.log("========================================\n");
 }
+// Function 5: Menampilkan Laporan Penjualan, Untung/Rugi, & Sisa Stok Bahan
+function tampilkanLaporanHarian(): void {
+    let totalPorsi = 0;
+    let totalPendapatan = 0;
+    let totalPengeluaran = 0;
+
+    console.log("****************************************");
+    console.log("   LAPORAN PENJUALAN & LABA RUGI BSS    ");
+    console.log("****************************************");
+
+    // 1. Rekap Pemasukan
+    for (const item of riwayatTransaksi) {
+        console.log(`${item.idNota} | ${item.namaPembeli} (${item.porsi} porsi) : Rp${item.total}`);
+        totalPorsi += item.porsi;
+        totalPendapatan += item.total;
+    }
+
+    // 2. Rekap Pengeluaran
+    for (const keluar of pengeluaranHarian) {
+        totalPengeluaran += keluar.biaya;
+    }
+
+    const labaRugi = totalPendapatan - totalPengeluaran;
+
+    console.log("----------------------------------------");
+    console.log("Total Porsi Terjual  :", totalPorsi, "porsi");
+    console.log("Total Pemasukan      : Rp" + totalPendapatan);
+    console.log("Total Pengeluaran    : Rp" + totalPengeluaran);
+    console.log("----------------------------------------");
+
+    if (labaRugi >= 0) {
+        console.log("Status Usaha         : UNTUNG Rp" + labaRugi);
+    } else {
+        console.log("Status Usaha         : RUGI Rp" + Math.abs(labaRugi));
+    }
+
+    // 3. Ringkasan Sisa Stok Bahan Baku
+    console.log("\n--- RINGKASAN SISA STOK BAHAN BAKU ---");
+    for (const bahan of daftarBahan) {
+        console.log(
+            `- ${bahan.namaBahan}: Sisa ${bahan.sisaStok} ${bahan.satuan} (dari stok awal ${bahan.stokAwal} ${bahan.satuan})`
+        );
+    }
+    console.log("****************************************");
+}
