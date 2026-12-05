@@ -54,4 +54,57 @@ function kurangiStokBahan(jumlahPorsi: number): void {
 // Function 3: Menghitung total harga pesanan (Parameter & Return Number)
 function hitungTotalHarga(jumlahPorsi: number): number {
     return HARGA_MIE_AYAM * jumlahPorsi;
+}// Function 4: Memproses pesanan & mencetak struk pembayaran
+function prosesTransaksi(trx: Transaksi): void {
+    console.log("========================================");
+    console.log("        STRUK PEMBAYARAN MIE AYAM BSS   ");
+    console.log("========================================");
+    console.log("No. Nota     :", trx.idNota);
+    console.log("Nama Pembeli :", trx.namaPembeli);
+
+    // Validasi 1: Jumlah porsi tidak valid
+    if (trx.jumlahPorsi <= 0) {
+        console.log("Status       : GAGAL (Jumlah porsi minimal 1)");
+        console.log("========================================\n");
+        return;
+    }
+
+    // Validasi 2: Cek sisa stok bahan baku
+    if (!cekKetersediaanStok(trx.jumlahPorsi)) {
+        console.log("Pesanan      :", trx.jumlahPorsi, "porsi");
+        console.log("Status       : GAGAL (Stok bahan baku tidak mencukupi)");
+        console.log("========================================\n");
+        return;
+    }
+
+    const totalHarga = hitungTotalHarga(trx.jumlahPorsi);
+
+    console.log("Menu         : Mie Ayam BSS");
+    console.log("Harga/Porsi  : Rp" + HARGA_MIE_AYAM);
+    console.log("Jumlah Porsi :", trx.jumlahPorsi);
+    console.log("----------------------------------------");
+    console.log("Total Harga  : Rp" + totalHarga);
+    console.log("Pembayaran   : Rp" + trx.pembayaran);
+
+    // Validasi 3: Cek nominal pembayaran
+    if (trx.pembayaran >= totalHarga) {
+        const kembalian = trx.pembayaran - totalHarga;
+        console.log("Kembalian    : Rp" + kembalian);
+        console.log("Status       : Pembayaran Berhasil");
+
+        // Update stok bahan & simpan riwayat transaksi
+        kurangiStokBahan(trx.jumlahPorsi);
+        riwayatTransaksi.push({
+            idNota: trx.idNota,
+            namaPembeli: trx.namaPembeli,
+            porsi: trx.jumlahPorsi,
+            total: totalHarga
+        });
+    } else {
+        const kekurangan = totalHarga - trx.pembayaran;
+        console.log("Kekurangan   : Rp" + kekurangan);
+        console.log("Status       : GAGAL (Uang Tidak Cukup)");
+    }
+
+    console.log("========================================\n");
 }
