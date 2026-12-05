@@ -32,3 +32,26 @@ const pengeluaranHarian: { keterangan: string; biaya: number }[] = [
 
 // Array menyimpan riwayat penjualan yang berhasil
 const riwayatTransaksi: { idNota: string; namaPembeli: string; porsi: number; total: number }[] = [];
+
+// Function 1: Mengecek ketersediaan stok bahan sebelum membuat pesanan (Parameter & Return Boolean)
+function cekKetersediaanStok(jumlahPorsi: number): boolean {
+    for (const bahan of daftarBahan) {
+        const kebutuhan = bahan.takaranPerPorsi * jumlahPorsi;
+        if (bahan.sisaStok < kebutuhan) {
+            return false; // Stok tidak cukup
+        }
+    }
+    return true;
+}
+
+// Function 2: Mengurangi stok bahan baku saat transaksi berhasil (Parameter)
+function kurangiStokBahan(jumlahPorsi: number): void {
+    for (const bahan of daftarBahan) {
+        bahan.sisaStok -= bahan.takaranPerPorsi * jumlahPorsi;
+    }
+}
+
+// Function 3: Menghitung total harga pesanan (Parameter & Return Number)
+function hitungTotalHarga(jumlahPorsi: number): number {
+    return HARGA_MIE_AYAM * jumlahPorsi;
+}
