@@ -153,3 +153,22 @@ function tampilkanLaporanHarian(): void {
     }
     console.log("****************************************");
 }
+// ==========================================
+// SKENARIO PENGUJIAN (TEST CASES)
+// ==========================================
+const daftarPesanan: Transaksi[] = [
+    // Test Case 1: Normal (Pembayaran cukup, stok berkurang)
+    { idNota: "BSS-01", namaPembeli: "Tamar", jumlahPorsi: 5, pembayaran: 50000 },
+    // Test Case 2: Normal (Ada kembalian)
+    { idNota: "BSS-02", namaPembeli: "Al Quds", jumlahPorsi: 6, pembayaran: 100000 },
+    // Test Case 3: Kondisi Khusus (Uang pembayaran kurang)
+    { idNota: "BSS-03", namaPembeli: "Surya", jumlahPorsi: 2, pembayaran: 15000 },
+    // Test Case 4: Kondisi Batas (Stok bahan tidak mencukupi, sisa stok tinggal 9 porsi)
+    { idNota: "BSS-04", namaPembeli: "Alex", jumlahPorsi: 12, pembayaran: 150000 }
+];
+
+for (const pesanan of daftarPesanan) {
+    prosesTransaksi(pesanan);
+}
+
+tampilkanLaporanHarian();
