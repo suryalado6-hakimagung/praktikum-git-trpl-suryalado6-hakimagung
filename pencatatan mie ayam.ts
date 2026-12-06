@@ -164,7 +164,14 @@ const daftarPesanan: Transaksi[] = [
     // Test Case 3: Kondisi Khusus (Uang pembayaran kurang)
     { idNota: "BSS-03", namaPembeli: "Surya", jumlahPorsi: 2, pembayaran: 15000 },
     // Test Case 4: Kondisi Batas (Stok bahan tidak mencukupi, sisa stok tinggal 9 porsi)
-    { idNota: "BSS-04", namaPembeli: "Alex", jumlahPorsi: 12, pembayaran: 150000 }
+    { idNota: "BSS-04", namaPembeli: "Alex", jumlahPorsi: 12, pembayaran: 150000 },
+    // Test Case 5: Kondisi Khusus (Jumlah porsi tidak valid / <= 0)
+    {
+    idNota: "BSS-05",
+    namaPembeli: "Rina",
+    jumlahPorsi: 0,
+    pembayaran: 20000
+}
 ];
 
 for (const pesanan of daftarPesanan) {
